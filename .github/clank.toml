@@ -1,0 +1,38 @@
+# Opts this repository in to donated work from clank@home.
+# Format: https://github.com/crashtestbrandt/clankathome/blob/main/docs/manifest.md
+# Delete this file to opt out.
+schema = 1
+
+[project]
+summary = "A prototype multiplayer, AI-driven tabletop RPG engine. Elixir, MCP, Neo4j"
+contact = "@crashtestbrandt"
+
+[policy]
+max_open_prs = 1
+claim_ttl_hours = 24
+max_attempts = 2
+
+[agent]
+instructions = """
+CLAUDE.md is the playbook for this repository; read it first and follow it. The architectural boundaries in
+doc/adr/ADR-0001 hold: only the rule engine writes to the graph, and rules stay pure. A change that contradicts an
+accepted ADR is out of scope. Favor idiomatic Elixir and OTP. Keep changes minimal.
+Most tests need a running Neo4j, which is not available here. Run the tests that do not, name them, and say which
+ones were left unrun.
+"""
+setup = ["mix deps.get"]
+check = [
+  "mix compile --warnings-as-errors",
+  "mix format --check-formatted",
+]
+network = ["hex.pm", "repo.hex.pm", "builds.hex.pm"]
+
+[paths]
+deny = [".github/**", "doc/adr/**", "docker-compose.yml", "flake.lock", "mix.lock", ".envrc"]
+
+[work.fix]
+max_diff_lines = 200
+
+[work.triage]
+
+[work.review]
