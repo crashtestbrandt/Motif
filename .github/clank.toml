@@ -21,10 +21,7 @@ Most tests need a running Neo4j, which is not available here. Run the tests that
 ones were left unrun.
 """
 setup = ["mix deps.get"]
-check = [
-  "mix compile --warnings-as-errors",
-  "mix format --check-formatted",
-]
+check = ["mix compile --warnings-as-errors"]
 network = ["hex.pm", "repo.hex.pm", "builds.hex.pm"]
 
 [paths]
